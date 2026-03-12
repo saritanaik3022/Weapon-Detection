@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weapon Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body class="dark-bg">
+
+<header class="top-nav">
+    <h2 class="logo">FORENSIC AI</h2>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/settings">Settings</a>
+    </nav>
+</header>
+
+<h1 class="neon-title">WEAPON PREDICTION<br>from WOUND IMAGE</h1>
+
+<div class="upload-container">
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <label class="upload-box">
+            <span class="plus">+</span>
+            <p>Drag & Drop or Click to Upload</p>
+            <input type="file" name="file" hidden>
+        </label>
+
+        <button type="submit" class="neon-button">Predict Weapon</button>
+    </form>
+
+</div>
+
+<div class="weapon-ref-title">Weapon References</div>
+
+<div class="weapon-grid">
+
+    <div class="weapon-box">
+        <img src="{{ url_for('static', filename='images/magnifier.png') }}">
+        <p>Evidence Scan</p>
+    </div>
+
+    <div class="weapon-box">
+        <img src="{{ url_for('static', filename='images/gun.png') }}">
+        <p>Gun / Firearm</p>
+    </div>
+
+    <div class="weapon-box">
+        <img src="{{ url_for('static', filename='images/knife.png') }}">
+        <p>Sharp Weapon</p>
+    </div>
+
+    <div class="weapon-box">
+        <img src="{{ url_for('static', filename='images/hammer.png') }}">
+        <p>Blunt Weapon</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Forensic AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-bg">
+
+<header class="top-bar">
+    <div class="brand">FORENSIC AI</div>
+    <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+        <a href="{{ url_for('index') }}">Weapon Prediction</a>
+        <a href="#">History</a>
+        <a href="#">Settings</a>
+    </nav>
+</header>
+
+<main class="dashboard-main">
+    <section class="dashboard-card">
+        <h1>Welcome to the Forensic AI Dashboard</h1>
+        <p>
+            This system predicts the <strong>likely weapon</strong> used in a crime
+            based on <strong>wound images</strong>.
+        </p>
+
+        <ul class="features-list">
+            <li>Upload wound images securely</li>
+            <li>Deep learning CNN model for classification</li>
+            <li>Supports Abrasion, Burns, Cuts, Stabbed Wounds</li>
+            <li>Maps wound type to likely weapon</li>
+            <li>Shows confidence score for each prediction</li>
+        </ul>
+
+        <a href="{{ url_for('index') }}" class="neon-button">Start Weapon Prediction</a>
+    </section>
+</main>
+
+</body>
+</html>

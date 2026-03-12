@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result - Forensic AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-bg">
+
+<header class="top-bar">
+    <div class="brand">FORENSIC AI</div>
+    <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('index') }}">Weapon Prediction</a>
+        <a href="#">History</a>
+        <a href="#">Settings</a>
+    </nav>
+</header>
+
+<main class="result-main">
+    <section class="result-card">
+        <div class="result-left">
+            <h2>Prediction Result</h2>
+
+            <div class="result-wound-box">
+                <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}"
+                     alt="Uploaded Wound"
+                     class="uploaded-img">
+
+                <div class="wound-details">
+                    <p><strong>Detected Wound Type:</strong> {{ wound_type }}</p>
+                    <p><strong>Likely Weapon / Source:</strong> {{ likely_weapon }}</p>
+                    <p><strong>Confidence:</strong> {{ confidence }}%</p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('index') }}" class="neon-button">Analyze Another Image</a>
+        </div>
+
+        <div class="result-right">
+            <h2>Weapon References</h2>
+
+            <div class="ref-grid">
+                <div class="ref-box">
+                    <img src="{{ url_for('static', filename='images/magnifier.png') }}" alt="Magnifier">
+                    <p>Evidence Scan</p>
+                </div>
+
+                <div class="ref-box">
+                    <img src="{{ url_for('static', filename='images/gun.png') }}" alt="Gun">
+                    <p>Gun / Firearm</p>
+                </div>
+
+                <div class="ref-box">
+                    <img src="{{ url_for('static', filename='images/knife.png') }}" alt="Knife">
+                    <p>Sharp Weapon</p>
+                </div>
+
+                <div class="ref-box">
+                    <img src="{{ url_for('static', filename='images/hammer.png') }}" alt="Hammer">
+                    <p>Blunt Weapon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

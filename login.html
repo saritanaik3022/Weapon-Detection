@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Forensic AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-bg">
+
+<header class="top-bar">
+    <div class="brand">FORENSIC AI</div>
+</header>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <img src="{{ url_for('static', filename='images/user.png') }}" class="auth-avatar" alt="User">
+            <h1>FORENSIC AI LOGIN</h1>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-box">
+            {% for msg in messages %}
+                <p>{{ msg }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Phone / Email / Username</label>
+            <input type="text" name="username" placeholder="Enter phone, email or username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="neon-button wide">Sign In</button>
+        </form>
+
+        <p class="auth-footer">
+            New user?
+            <a href="{{ url_for('signup') }}">Create Account</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
